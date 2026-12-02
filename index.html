@@ -59,6 +59,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero h1 em{font-size:1.08em;letter-spacing:-.02em}
 .hero p{max-width:540px;color:var(--grey);font-size:clamp(16px,1.6vw,19px)}
 .hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+/* hero photo */
+.hero>*:not(.glow):not(.hero-photo){position:relative;z-index:1}
+.hero-photo{position:absolute;z-index:0;right:0;top:50%;transform:translateY(-58%);width:min(25%,380px);height:auto;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+@media (max-width:900px){.hero-photo{position:relative;right:auto;top:auto;transform:none;order:-1;width:min(72%,340px);height:auto;margin:0 auto -8px;align-self:center}}
 .glow{position:absolute;width:520px;height:520px;right:-120px;top:18%;border-radius:50%;background:var(--pink);opacity:.18;filter:blur(140px);z-index:-1}
 .ticker{margin-bottom:var(--space);border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--shadow)}
 .ticker div{display:inline-block;animation:tick 36s linear infinite;font-weight:600;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.01em}
@@ -180,6 +185,7 @@ footer a:hover{color:var(--pink)}
 
 <header class="hero wrap" id="top">
   <div class="glow"></div>
+  <img class="hero-photo" src="img/ayman.webp" alt="Ayman, video editor" width="2704" height="3541" fetchpriority="high">
   <div class="label rv"><b>●</b>&nbsp; Video editor &amp; motion designer</div>
   <h1 class="rv">Stories that<br>people <em>actually</em><br>watch.</h1>
   <p class="rv">Brand films, event recaps and short-form edits for businesses that want to look as good as they are. Cut tight, colour graded, built to hold attention.</p>

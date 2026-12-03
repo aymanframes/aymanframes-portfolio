@@ -240,6 +240,141 @@ footer a:hover{color:var(--pink)}
   #How-It-Works .list-item { font-size: 13px; padding: 8px 12px; }
   #How-It-Works .feedback-bubble { font-size: 11px; padding: 6px 10px; }
   }
+/* FAQ */
+
+  #af-faq, #af-faq *, #af-faq *::before, #af-faq *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  #af-faq { font-family: var(--sans); color: #fff; }
+  #af-faq {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--gutter) var(--space);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 80px;
+      align-items: start;
+  }
+  #af-faq .faq-title {
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #ffffff;
+      position: sticky;
+      top: 100px;
+      padding-top: 20px;
+  }
+  #af-faq .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+  }
+  #af-faq .faq-item {
+      border-radius: 0px;
+      padding: 0;
+      background: rgba(255,255,255,0);
+      transition:
+        background    0.45s ease,
+        border-radius 0.45s ease,
+        padding       0.45s ease,
+        margin-bottom 0.45s ease;
+      will-change: background, padding;
+  }
+  #af-faq .faq-item.open {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 0 24px;
+      margin-bottom: 4px;
+  }
+  #af-faq .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+  }
+  #af-faq .faq-question span {
+      font-size: clamp(15px, 1.5vw, 19px);
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.4;
+      transition: color 0.25s ease;
+  }
+  #af-faq .faq-question:hover span {
+      color: rgba(255,255,255,0.65);
+  }
+  #af-faq .faq-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      font-size: 22px;
+      font-weight: 300;
+      color: #fff;
+  }
+  #af-faq .faq-icon .i-plus, #af-faq .faq-icon .i-minus {
+      position: absolute;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      line-height: 1;
+  }
+  #af-faq .faq-icon .i-plus { opacity: 1; transform: rotate(0deg);
+  }
+  #af-faq .faq-icon .i-minus { opacity: 0; transform: rotate(-45deg);
+  }
+  #af-faq .faq-item.open .faq-icon .i-plus { opacity: 0; transform: rotate(45deg);
+  }
+  #af-faq .faq-item.open .faq-icon .i-minus { opacity: 1; transform: rotate(0deg);
+  }
+  #af-faq .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s ease;
+  }
+  #af-faq .faq-item.open .faq-answer {
+      grid-template-rows: 1fr;
+  }
+  #af-faq .faq-answer-overflow {
+      overflow: hidden;
+  }
+  #af-faq .faq-answer-inner {
+      padding: 0 0 22px 0;
+      font-size: clamp(13px, 1.2vw, 15px);
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.75;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity   0.35s ease 0.08s,
+        transform 0.35s ease 0.08s;
+  }
+  #af-faq .faq-item.open .faq-answer-inner {
+      opacity: 1;
+      transform: translateY(0);
+  }
+  @media (max-width: 900px) {
+  #af-faq {
+        grid-template-columns: 1fr;
+        gap: 40px;
+  }
+  #af-faq .faq-title { position: static;
+  }
+  }
+  @media (max-width: 480px) {
+  #af-faq .faq-question { padding: 18px 0;
+  }
+  #af-faq .faq-item.open { padding: 0 16px;
+  }
+  }
+  #af-faq .faq-question:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 8px; }
 </style>
 </head>
 <body>
@@ -416,6 +551,135 @@ footer a:hover{color:var(--pink)}
   </div>
 </div></section>
 
+<section id="af-faq" class="faq-section">
+
+  <h2 class="faq-title">FAQ</h2>
+
+  <div class="faq-list">
+
+    <div class="faq-item open">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>What type of videos do you edit?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">I specialize in cinematic long-form videos, YouTube content, events, and high-quality branded edits.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>How do I start a project with you?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">You send your footage and brief → I review → you receive a custom quote → we start after confirmation.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>How long does delivery take?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">Depending on the project, delivery ranges from 2 to 5 days on average.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>Do you offer revisions?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">Yes, I offer unlimited revisions within the original scope to ensure you're fully satisfied.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>What if I want major changes?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">Big changes like a new style or structure may require an additional fee or a new project.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>What do I need to provide?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">Raw footage, clear instructions, and any references or examples you like.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>How can I send my footage?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">You can upload your files using any platform such as Google Drive, Dropbox, iCloud, OneDrive, or similar services.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>Can you choose music for my video?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">Yes, I can select music that fits your video, or you can provide your own.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>What quality will my video be delivered in?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">Up to 4K, depending on your original footage quality.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>How do payments work?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">For new clients, 50% upfront and 50% after final delivery.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>Do you offer monthly packages?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">Yes, I offer custom monthly plans for clients who need consistent content.</p>
+      </div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" role="button" tabindex="0">
+        <span>Do you offer refunds?</span>
+        <div class="faq-icon"><span class="i-plus">+</span><span class="i-minus">−</span></div>
+      </div>
+      <div class="faq-answer"><div class="faq-answer-overflow">
+        <p class="faq-answer-inner">Refunds are only available if the project is not delivered or if there is a significant delay from my side. Once work has been delivered as agreed, refunds are not provided. I always work closely with you through revisions to make sure you're fully satisfied with the final result.</p>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
 <footer><div class="wrap">
   <span>© 2026 AymanFrames. All frames reserved.</span>
   <div class="soc"><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">LinkedIn</a></div>
@@ -445,6 +709,24 @@ const close=()=>{lb.classList.remove('open');vid.pause();vid.removeAttribute('sr
 lb.querySelector('button').onclick=close;
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+<script>
+  (function () {
+    var faq = document.getElementById('af-faq');
+    if (!faq) return;
+    faq.querySelectorAll('.faq-question').forEach(function (q) {
+      function toggle() {
+        var item = q.closest('.faq-item');
+        var wasOpen = item.classList.contains('open');
+        faq.querySelectorAll('.faq-item.open').forEach(function (el) { el.classList.remove('open'); });
+        if (!wasOpen) item.classList.add('open');
+        faq.querySelectorAll('.faq-question').forEach(function (x) { x.setAttribute('aria-expanded', x.closest('.faq-item').classList.contains('open')); });
+      }
+      q.addEventListener('click', toggle);
+      q.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      q.setAttribute('aria-expanded', q.closest('.faq-item').classList.contains('open'));
+    });
+  })();
 </script>
 </body>
 </html>

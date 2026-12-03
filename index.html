@@ -93,7 +93,8 @@ h2{font-size:clamp(34px,5.5vw,72px);font-weight:700;line-height:1.02;letter-spac
 .card{grid-column:span 6;position:relative;border-radius:18px;overflow:hidden;background:var(--shadow);border:1px solid var(--grid);cursor:pointer;transition:opacity .3s}
 .card.v{grid-column:span 3}
 .card.big{grid-column:span 9}
-.card.third{grid-column:span 4}
+.card.wide{grid-column:span 12}
+.card.wide .media{aspect-ratio:21/9}
 .card{display:flex;flex-direction:column}
 .card .media{aspect-ratio:16/9;overflow:hidden;flex:1 1 auto;position:relative}
 .card .media img{position:absolute;inset:0}
@@ -107,7 +108,7 @@ h2{font-size:clamp(34px,5.5vw,72px);font-weight:700;line-height:1.02;letter-spac
 .play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pink);display:grid;place-items:center;transform:scale(.85);opacity:0;transition:.3s}
 .card:hover .play{transform:scale(1);opacity:1}
 .card.hide{display:none}
-@media (max-width:900px){.card,.card.big,.card.third{grid-column:span 12}.card.v{grid-column:span 6}.card.big .media{aspect-ratio:16/9;height:auto}.play{opacity:1;transform:scale(1)}}
+@media (max-width:900px){.card,.card.big,.card.wide{grid-column:span 12}.card.wide .media{aspect-ratio:16/9}.card.v{grid-column:span 6}.card.big .media{aspect-ratio:16/9;height:auto}.play{opacity:1;transform:scale(1)}}
 
 /* services */
 .reel{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--grid);background:var(--shadow)}
@@ -154,7 +155,8 @@ footer a:hover{color:var(--pink)}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;padding:var(--gutter)}
 .lb.open{display:flex}
-.lb video{max-width:100%;max-height:86vh;border-radius:14px;background:#000}
+.lb iframe{width:min(100%,calc(86vh*16/9));aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.lb.vert iframe{width:auto;height:min(86vh,calc((100vw - 2*var(--gutter))*16/9));aspect-ratio:9/16}
 .lb button{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--grid);background:var(--shadow);color:#fff;font-size:20px;cursor:pointer}
 
 /* reveal */
@@ -417,18 +419,15 @@ footer a:hover{color:var(--pink)}
   <div class="head">
     <div><div class="label rv">Selected work</div><h2 class="rv">Work that's <em>already</em> live</h2></div>
     <div class="filters rv" id="filters">
-      <button class="on" data-f="all">All</button><button data-f="brand">Brand film</button><button data-f="event">Event</button><button data-f="social">Social</button>
+      <button class="on" data-f="all">All</button><button data-f="brand">Brand film</button><button data-f="event">Event</button><button data-f="trailer">Trailer</button>
     </div>
   </div>
   <div class="work">
-    <article class="card rv" data-cat="brand" data-src="Tournai Beton Horizontal 4k.mp4"><div class="media"><img src="thumbs/w7.jpg" alt="Restored red truck cabin"></div><div class="meta"><div><h3>Tournai Béton</h3><div class="tag">Brand film · 4K</div></div><div class="play">▶</div></div></article>
-    <article class="card v rv" data-cat="social" data-src="Config racing 4k (1).mp4"><div class="media"><img src="thumbs/w1.jpg" alt="Racing team at the pit"></div><div class="meta"><div><h3>Config Racing</h3><div class="tag">Reel · Motorsport</div></div><div class="play">▶</div></div></article>
-    <article class="card v rv" data-cat="social" data-src="Olympe salle de sport.mp4"><div class="media"><img src="thumbs/w6.jpg" alt="Gym owner talking to camera"></div><div class="meta"><div><h3>Olympe Fitness</h3><div class="tag">Talking head · Reel</div></div><div class="play">▶</div></div></article>
-    <article class="card big rv" data-cat="brand" data-src="Gedimat Horizontal 4k.mp4"><div class="media"><img src="thumbs/w3.jpg" alt="Stone samples in jars"></div><div class="meta"><div><h3>Gedimat</h3><div class="tag">Brand film · Retail</div></div><div class="play">▶</div></div></article>
-    <article class="card v rv" data-cat="social" data-src="Grandville 4k s-s.mp4"><div class="media"><img src="thumbs/w4.jpg" alt="E-bike display close-up"></div><div class="meta"><div><h3>Grandville</h3><div class="tag">Product reel</div></div><div class="play">▶</div></div></article>
-    <article class="card third rv" data-cat="event" data-src="ESTU 4k Movie.mp4"><div class="media"><img src="thumbs/w2.jpg" alt="Lit ESTU marquee letters"></div><div class="meta"><div><h3>ESTU</h3><div class="tag">Event recap · 4K</div></div><div class="play">▶</div></div></article>
-    <article class="card third rv" data-cat="brand" data-src="Huygens Horizontal 4k (1).mp4"><div class="media"><img src="thumbs/w5.jpg" alt="Showroom of windows and doors"></div><div class="meta"><div><h3>Huygens</h3><div class="tag">Showroom film</div></div><div class="play">▶</div></div></article>
-    <article class="card third rv" data-cat="event" data-src="Wapict 15ans video 4k.mp4"><div class="media"><img src="thumbs/w9.jpg" alt="Party table with green sunglasses"></div><div class="meta"><div><h3>Wapict · 15 years</h3><div class="tag">Anniversary event</div></div><div class="play">▶</div></div></article>
+    <article class="card big rv" data-cat="event" data-yt="Z6QQ2rRJmNo"><div class="media"><img src="thumbs/event-film.jpg" alt="Event Film"></div><div class="meta"><div><h3>Event Film</h3><div class="tag">Event</div></div><div class="play">▶</div></div></article>
+    <article class="card v rv" data-cat="event" data-yt="zXxenX49rQw"><div class="media"><img src="thumbs/weddings-trailer.jpg" alt="Weddings Trailer"></div><div class="meta"><div><h3>Weddings Trailer</h3><div class="tag">Wedding · Short</div></div><div class="play">▶</div></div></article>
+    <article class="card v rv" data-cat="brand" data-yt="B_hfwEjiGBg"><div class="media"><img src="thumbs/business-vertical.jpg" alt="Business Vertical Film"></div><div class="meta"><div><h3>Business Vertical Film</h3><div class="tag">Brand · Short</div></div><div class="play">▶</div></div></article>
+    <article class="card big rv" data-cat="brand" data-yt="cgZbZp30_G8"><div class="media"><img src="thumbs/business-film.jpg" alt="Business Film"></div><div class="meta"><div><h3>Business Film</h3><div class="tag">Brand film</div></div><div class="play">▶</div></div></article>
+    <article class="card wide rv" data-cat="trailer" data-yt="Q1Yn8hFSuQk"><div class="media"><img src="thumbs/f1-trailer.jpg" alt="F1 Trailer"></div><div class="meta"><div><h3>F1 Trailer</h3><div class="tag">Trailer · Motorsport</div></div><div class="play">▶</div></div></article>
   </div>
 </div></section>
 
@@ -683,7 +682,7 @@ footer a:hover{color:var(--pink)}
   <div class="soc"><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">LinkedIn</a></div>
 </div></footer>
 
-<div class="lb" id="lb"><button aria-label="Close">✕</button><video controls playsinline></video></div>
+<div class="lb" id="lb"><button aria-label="Close">✕</button><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video player"></iframe></div>
 
 <script>
 const nav=document.getElementById('nav');
@@ -698,12 +697,13 @@ document.getElementById('filters').addEventListener('click',e=>{
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f));
 });
 
-// Lightbox: put your videos in a "videos/" folder next to this page (same file names).
-const lb=document.getElementById('lb'),vid=lb.querySelector('video');
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
-  vid.src='videos/'+encodeURIComponent(c.dataset.src); lb.classList.add('open'); vid.play().catch(()=>{});
+// Lightbox: plays the card's YouTube video (data-yt = video id)
+const lb=document.getElementById('lb'),fr=lb.querySelector('iframe');
+document.querySelectorAll('.card[data-yt]').forEach(c=>c.addEventListener('click',()=>{
+  lb.classList.toggle('vert',c.classList.contains('v'));
+  fr.src='https://www.youtube-nocookie.com/embed/'+c.dataset.yt+'?autoplay=1&rel=0&playsinline=1'; lb.classList.add('open');
 }));
-const close=()=>{lb.classList.remove('open');vid.pause();vid.removeAttribute('src');vid.load()};
+const close=()=>{lb.classList.remove('open');fr.removeAttribute('src')};
 lb.querySelector('button').onclick=close;
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});

@@ -110,15 +110,10 @@ h2{font-size:clamp(34px,5.5vw,72px);font-weight:700;line-height:1.02;letter-spac
 @media (max-width:900px){.card,.card.big,.card.third{grid-column:span 12}.card.v{grid-column:span 6}.card.big .media{aspect-ratio:16/9;height:auto}.play{opacity:1;transform:scale(1)}}
 
 /* services */
-.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--grid)}
-.svc{padding:40px 32px 40px 0;border-bottom:1px solid var(--grid)}
-.svc+.svc{padding-left:32px;border-left:1px solid var(--grid)}
-.svc .n{font-family:var(--serif);font-style:italic;color:var(--pink);font-size:28px}
-.svc h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:18px 0 12px}
-.svc p{color:var(--grey);font-size:15px}
-.svc ul{list-style:none;margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
-.svc li{font-size:12px;font-weight:500;border:1px solid var(--grid);border-radius:999px;padding:5px 12px;color:var(--grey)}
-@media (max-width:900px){.services{grid-template-columns:1fr}.svc,.svc+.svc{padding:32px 0;border-left:0}}
+.reel{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--grid);background:var(--shadow)}
+.reel video,.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.reel-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--grey);font-size:14px;font-weight:500;background:radial-gradient(60% 60% at 50% 50%,rgba(255,0,125,.12),transparent)}
+.reel-ph .play{opacity:1;transform:none;width:64px;height:64px;font-size:20px}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:72px}
@@ -437,10 +432,9 @@ footer a:hover{color:var(--pink)}
 
 <section id="services" style="padding-top:0"><div class="wrap">
   <div class="head"><div><div class="label rv">What I do</div><h2 class="rv">Edits with a <em>point</em> of view</h2></div></div>
-  <div class="services">
-    <div class="svc rv"><div class="n">01</div><h3>Brand films</h3><p>Horizontal 4K films that show your space, your people and your craft. Shot list to final grade.</p><ul><li>Storytelling</li><li>Colour</li><li>Licensed music</li></ul></div>
-    <div class="svc rv"><div class="n">02</div><h3>Short-form content</h3><p>Vertical reels and shorts with captions, zooms and motion graphics that keep thumbs from scrolling.</p><ul><li>Reels</li><li>TikTok</li><li>Shorts</li><li>Captions</li></ul></div>
-    <div class="svc rv"><div class="n">03</div><h3>Events &amp; recaps</h3><p>Openings, anniversaries and launches cut into energetic recaps you can post the same week.</p><ul><li>Same-week delivery</li><li>Highlights</li><li>Teasers</li></ul></div>
+  <!-- Horizontal video slot: replace the placeholder with <video src="videos/your-file.mp4" controls playsinline poster="..."></video> or a YouTube/Vimeo iframe -->
+  <div class="reel rv">
+    <div class="reel-ph"><div class="play">▶</div><span>Video coming soon</span></div>
   </div>
   <div class="stats">
     <div class="stat rv"><b>650<i>+</i></b><span>Projects delivered worldwide</span></div>

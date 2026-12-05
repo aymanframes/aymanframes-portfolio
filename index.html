@@ -400,7 +400,7 @@ footer a:hover{color:var(--pink)}
 
 <nav id="nav"><div class="wrap">
   <a href="#top" class="logo">Ayman<span>Frames</span></a>
-  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a></div>
+  <div class="links"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></div>
   <a href="#contact" class="cta">Let's talk</a>
 </div></nav>
 
@@ -438,24 +438,20 @@ footer a:hover{color:var(--pink)}
   <div class="head">
     <div><div class="label rv">Selected work</div><h2 class="rv">Work that's <em>already</em> live</h2></div>
     <div class="filters rv" id="filters">
-      <button class="on" data-f="all">All</button><button data-f="brand">Brand film</button><button data-f="event">Event</button><button data-f="trailer">Trailer</button>
+      <button class="on" data-f="all">All</button><button data-f="brand">Brand film</button><button data-f="film">Film &amp; trailer</button>
     </div>
   </div>
   <div class="work">
-    <article class="card big rv" data-cat="event" data-yt="Z6QQ2rRJmNo"><div class="media"><img src="thumbs/event-film.jpg" alt="Event Film"></div><div class="meta"><div><h3>Event Film</h3><div class="tag">Event</div></div><div class="play">▶</div></div></article>
-    <article class="card v rv" data-cat="event" data-yt="zXxenX49rQw"><div class="media"><img src="thumbs/weddings-trailer.jpg" alt="Weddings Trailer"></div><div class="meta"><div><h3>Weddings Trailer</h3><div class="tag">Wedding · Short</div></div><div class="play">▶</div></div></article>
+    <article class="card big rv" data-cat="film" data-yt="UF0GJdQy4qs"><div class="media"><img src="thumbs/legendary-path.jpg" alt="Hiker walking a snowy mountain path"></div><div class="meta"><div><h3>Legendary Path</h3><div class="tag">Short film</div></div><div class="play">▶</div></div></article>
+    <article class="card v rv" data-cat="brand" data-yt="gMdQTo486q8"><div class="media"><img src="thumbs/sightscape.jpg" alt="SightScape: woman in the desert at sunset"></div><div class="meta"><div><h3>SightScape</h3><div class="tag">Brand · Short</div></div><div class="play">▶</div></div></article>
     <article class="card v rv" data-cat="brand" data-yt="J6YmXJWOIYE"><div class="media"><img src="thumbs/business-vertical-v2.jpg" alt="Business Vertical Film"></div><div class="meta"><div><h3>Business Vertical Film</h3><div class="tag">Brand · Short</div></div><div class="play">▶</div></div></article>
     <article class="card big rv" data-cat="brand" data-yt="cgZbZp30_G8"><div class="media"><img src="thumbs/business-film.jpg" alt="Business Film"></div><div class="meta"><div><h3>Business Film</h3><div class="tag">Brand film</div></div><div class="play">▶</div></div></article>
-    <article class="card wide rv" data-cat="trailer" data-yt="Q1Yn8hFSuQk"><div class="media"><img src="thumbs/f1-trailer.jpg" alt="F1 Trailer"></div><div class="meta"><div><h3>F1 Trailer</h3><div class="tag">Trailer · Motorsport</div></div><div class="play">▶</div></div></article>
+    <article class="card rv" data-cat="brand" data-yt="T7Z_PH0hHMs"><div class="media"><img src="thumbs/bu-tennis.jpg" alt="Tennis players on a BU court"></div><div class="meta"><div><h3>BU Tennis</h3><div class="tag">Sports film</div></div><div class="play">▶</div></div></article>
+    <article class="card rv" data-cat="film" data-yt="Q1Yn8hFSuQk"><div class="media"><img src="thumbs/f1-trailer.jpg" alt="F1 Trailer"></div><div class="meta"><div><h3>F1 Trailer</h3><div class="tag">Trailer · Motorsport</div></div><div class="play">▶</div></div></article>
   </div>
 </div></section>
 
-<section id="services" style="padding-top:0"><div class="wrap">
-  <div class="head"><div><div class="label rv">What I do</div><h2 class="rv">Edits with a <em>point</em> of view</h2></div></div>
-  <!-- Horizontal video slot: replace the placeholder with <video src="videos/your-file.mp4" controls playsinline poster="..."></video> or a YouTube/Vimeo iframe -->
-  <div class="reel rv">
-    <div class="reel-ph"><div class="play">▶</div><span>Video coming soon</span></div>
-  </div>
+<section id="stats" style="padding-top:0"><div class="wrap">
   <div class="stats">
     <div class="stat rv"><b>650<i>+</i></b><span>Projects delivered worldwide</span></div>
     <div class="stat rv"><b>24<i>h</i></b><span>Reply to every enquiry</span></div>
@@ -727,6 +723,15 @@ document.getElementById('filters').addEventListener('click',e=>{
   document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f));
 });
+
+// "Let's talk" / "Get a free quote": land with the contact box centred below the menu bar
+document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{
+  const box=document.querySelector('.contact'); if(!box) return;
+  e.preventDefault();
+  const navH=nav.offsetHeight, top=box.parentElement.getBoundingClientRect().top, h=box.offsetHeight, room=innerHeight-navH;
+  const y=scrollY+top-navH-Math.max(16,(room-h)/2); // parent (not the box) so the reveal slide-up doesn't skew it
+  scrollTo({top:y,behavior:'smooth'}); history.replaceState(null,'','#contact');
+}));
 
 // Lightbox: plays the card's YouTube video (data-yt = video id)
 const lb=document.getElementById('lb'),fr=lb.querySelector('iframe');
